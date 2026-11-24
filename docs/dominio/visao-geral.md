@@ -12,7 +12,7 @@ As vendas acontecem até a véspera do evento. No dia do evento, as vendas fecha
 
 ## Compra
 
-Na tela do evento, a pessoa informa a quantidade de ingressos e, se tiver, um cupom. O botão que conclui a compra se chama "Comprar".
+Na tela do evento, a pessoa informa a quantidade de ingressos e, se tiver, um cupom. O botão que conclui a compra se chama "Finalizar compra".
 
 Cada pessoa pode ter no máximo 4 ingressos por evento, somando todos os pedidos que estão valendo. Pedidos cancelados não contam nesse limite. A quantidade de um pedido precisa ser um número inteiro de 1 a 4.
 
