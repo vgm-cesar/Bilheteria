@@ -31,6 +31,7 @@ function layout(titulo: string, usuario: string, conteudo: string): string {
   <a class="marca" href="/">Bilheteria</a>
   <nav aria-label="Principal"><a href="/">Eventos</a><a href="/pedidos">Meus pedidos</a></nav>
   <span class="usuario">${esc(usuario)}</span>
+  <form class="reset" method="post" action="/reset"><button type="submit" class="secundario">Resetar dados</button></form>
 </header>
 <main>
 ${conteudo}
@@ -45,7 +46,7 @@ function situacao(evento: Evento, hoje: string): string {
   return `<span class="selo">${evento.disponiveis} disponíveis</span>`;
 }
 
-export function paginaEventos(eventos: Evento[], hoje: string, usuario: string): string {
+export function paginaEventos(eventos: Evento[], hoje: string, usuario: string, aviso: Aviso = null): string {
   const cards = eventos
     .map(
       (e) => `<li class="card">
@@ -56,7 +57,7 @@ export function paginaEventos(eventos: Evento[], hoje: string, usuario: string):
 </li>`,
     )
     .join('\n');
-  return layout('Eventos', usuario, `<h1>Eventos</h1>\n<ul class="eventos">\n${cards}\n</ul>`);
+  return layout('Eventos', usuario, `<h1>Eventos</h1>\n${avisoHtml(aviso)}\n<ul class="eventos">\n${cards}\n</ul>`);
 }
 
 type FormCompra = { quantidade: string; cupom: string };

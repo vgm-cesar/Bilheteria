@@ -22,7 +22,7 @@ npx playwright install chromium
 npm run dev
 ```
 
-Abra http://localhost:3000. Os dados ficam em memória: reiniciar o servidor volta tudo ao estado inicial.
+Abra http://localhost:3000. Os dados ficam em memória: o botão **Resetar dados**, no topo de todas as telas, volta tudo ao estado inicial. Reiniciar o servidor também.
 
 ## Comandos
 

@@ -16,6 +16,8 @@ a { color: var(--destaque); }
 .topo nav { display: flex; gap: 16px; }
 .topo nav a { text-decoration: none; font-weight: 600; }
 .usuario { margin-left: auto; color: var(--suave); font-size: .95rem; }
+.reset { margin: 0; }
+.reset button { font-size: .85rem; padding: 6px 12px; }
 main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
 h1 { margin: 8px 0 20px; }
 .eventos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }

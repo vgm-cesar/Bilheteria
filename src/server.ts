@@ -85,7 +85,14 @@ async function telas(req: IncomingMessage, res: ServerResponse, url: URL): Promi
   const usuario = loja.usuarioAtual().nome;
 
   if (metodo === 'GET' && caminho === '/') {
-    return html(res, 200, paginaEventos(loja.listarEventos(), loja.hoje(), usuario));
+    const ok = url.searchParams.get('ok');
+    const aviso = ok ? { tipo: 'ok' as const, texto: ok } : null;
+    return html(res, 200, paginaEventos(loja.listarEventos(), loja.hoje(), usuario, aviso));
+  }
+
+  if (metodo === 'POST' && caminho === '/reset') {
+    loja.reiniciar();
+    return redirecionar(res, `/?ok=${encodeURIComponent('Dados restaurados ao estado original.')}`);
   }
 
   const evento = caminho.match(/^\/eventos\/([^/]+)$/);
