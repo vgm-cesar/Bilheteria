@@ -11,6 +11,8 @@ export default defineConfig({
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
     baseURL: `http://localhost:${PORTA}`,
+    // Falhar rápido: uma ação que não encontra o elemento desiste em 5 segundos.
+    actionTimeout: 5_000,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
