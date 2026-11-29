@@ -54,6 +54,15 @@ test('cancela dentro do prazo com reembolso integral', async ({ request }) => {
   expect(await resposta.json()).toMatchObject({ reembolsoCentavos: 4000, pedido: { status: 'cancelado' } });
 });
 
+test('cancelamento devolve os ingressos ao estoque', async ({ request }) => {
+  const pedido = await (await request.post('/api/pedidos', { data: { eventoId: 'feira-de-tecnologia', quantidade: 2 } })).json();
+  expect((await (await request.get('/api/eventos/feira-de-tecnologia')).json()).disponiveis).toBe(98);
+
+  await request.post(`/api/pedidos/${pedido.id}/cancelar`);
+  const evento = await (await request.get('/api/eventos/feira-de-tecnologia')).json();
+  expect(evento.disponiveis).toBe(100);
+});
+
 test('recusa cancelar a menos de 7 dias do evento', async ({ request }) => {
   const resposta = await request.post('/api/pedidos/2/cancelar');
   expect(resposta.status()).toBe(422);
