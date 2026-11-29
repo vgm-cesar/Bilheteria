@@ -45,14 +45,12 @@ export function comprar(eventoId: string, quantidade: number, cupom: string | nu
 
 export function cancelar(pedidoId: number): Resultado<{ pedido: Pedido; reembolsoCentavos: number }> | null {
   const pedido = listarPedidos().find((p) => p.id === pedidoId);
-  if (!pedido) return null;
-  const evento = buscarEvento(pedido.eventoId);
-  if (!evento) return null;
+  const evento = pedido && buscarEvento(pedido.eventoId);
+  if (!pedido || !evento) return null;
 
   const validacao = validarCancelamento(pedido, evento, hoje());
   if (!validacao.ok) return validacao;
 
   pedido.status = 'cancelado';
-  evento.disponiveis += pedido.quantidade;
   return { ok: true, valor: { pedido, reembolsoCentavos: validacao.valor.reembolsoCentavos } };
 }
