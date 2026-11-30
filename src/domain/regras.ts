@@ -47,7 +47,7 @@ export function validarCupom(codigo: string | null, cupons: Cupom[], hoje: strin
   if (codigo === null) return { ok: true, valor: null };
   const cupom = cupons.find((c) => c.codigo === codigo);
   if (!cupom) return { ok: false, erro: MENSAGENS.cupomInvalido };
-  if (diasEntre(cupom.validoAte, hoje) > 0) return { ok: false, erro: MENSAGENS.cupomVencido };
+  if (diasEntre(cupom.validoAte, hoje) >= 0) return { ok: false, erro: MENSAGENS.cupomVencido };
   return { ok: true, valor: cupom };
 }
 
