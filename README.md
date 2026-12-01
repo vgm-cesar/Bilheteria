@@ -53,11 +53,15 @@ tests/
   api/           testes da API (Playwright)
   e2e/           testes de ponta a ponta (Playwright)
 docs/dominio/    documento de domínio e histórico de mudanças
+docs/casos-de-teste/  os testes automatizados escritos como casos de teste
+docs/anotacoes/  ticket, ata e conversa do time de cada área
 ```
 
 ## Regras de negócio
 
 As regras estão descritas em [docs/dominio/visao-geral.md](docs/dominio/visao-geral.md).
+
+O que já está testado, escrito como casos de teste (com passos e resultado esperado), está em [docs/casos-de-teste/](docs/casos-de-teste/LEIA-ME.md).
 
 ## API
 
